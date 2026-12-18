@@ -66,9 +66,7 @@ const todoItem = (
   };
 };
 
-const projectTasks = (projectName) => {
-  let todos = [];
-
+const projectTasks = (projectName, todos = []) => {
   function addTodo(todo) {
     todos.push(todo);
   }
@@ -92,7 +90,21 @@ const projectTasks = (projectName) => {
     projectName = newProjectName;
   }
 
-  return { getProjectName, getTodos, setProjectName, addTodo, deleteTodo };
+  function toJSON() {
+    return {
+      projectName: projectName,
+      todos: todos,
+    };
+  }
+
+  return {
+    getProjectName,
+    getTodos,
+    setProjectName,
+    addTodo,
+    deleteTodo,
+    toJSON,
+  };
 };
 
 function buildTODO(JSONString) {
@@ -108,6 +120,14 @@ function buildTODO(JSONString) {
   );
 }
 
+function buildProject(JSONString) {
+  let projectObject = JSON.parse(JSONString);
+  let todos = projectObject.todos.map((todo) =>
+    buildTODO(JSON.stringify(todo)),
+  );
+  return projectTasks(projectObject.projectName, todos);
+}
+
 let testTD = todoItem("first");
 testTD.setInstruction("new inst.");
 
@@ -117,6 +137,6 @@ let projectTest = projectTasks("test");
 projectTest.addTodo(buildTODO(stringTestTD));
 
 projectTest.addTodo(todoItem("get ball"));
-projectTest.deleteTodo("get ball");
 
-console.log(projectTest.getTodos().length);
+let stringProject = JSON.stringify(projectTest);
+console.log(buildProject(stringProject).getTodos()[0].getInstruction());
