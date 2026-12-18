@@ -72,6 +72,13 @@ const projectTasks = (projectName) => {
   function addTodo(todo) {
     todos.push(todo);
   }
+  function deleteTodo(instruction) {
+    for (let i = 0; i < todos.length; i++) {
+      if (todos[i].getInstruction() == instruction) {
+        todos.splice(i, 1);
+      }
+    }
+  }
 
   function getTodos() {
     return todos;
@@ -85,33 +92,8 @@ const projectTasks = (projectName) => {
     projectName = newProjectName;
   }
 
-  return { getProjectName, getTodos, setProjectName, addTodo };
+  return { getProjectName, getTodos, setProjectName, addTodo, deleteTodo };
 };
-
-/**
- *
- * need to make a function to hold all projects
- * a list of all project, this will be made on its own on load and be stored in local storage
- */
-
-// due date
-// date added
-// need to make 1 single project board so it can hold ALL projects
-/**
- * const projectBoard = [];
-
-let project = projectTasks("movie");
-
-project.addTodo("mop floor", new Date());
-project.addTodo("mop floor", new Date());
-console.log(project.todos);
-
-let string_project = JSON.stringify(project);
-localStorage.setItem(`${project.projectName}`, string_project);
-
-console.log(string_project);
-
- */
 
 function buildTODO(JSONString) {
   let todoObject = JSON.parse(JSONString);
@@ -133,3 +115,8 @@ let stringTestTD = JSON.stringify(testTD);
 
 let projectTest = projectTasks("test");
 projectTest.addTodo(buildTODO(stringTestTD));
+
+projectTest.addTodo(todoItem("get ball"));
+projectTest.deleteTodo("get ball");
+
+console.log(projectTest.getTodos().length);
